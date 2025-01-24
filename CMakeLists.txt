@@ -13,7 +13,7 @@ include_directories("${CMAKE_CURRENT_SOURCE_DIR}/src/include")
 option(WITH_ALSA "Enable ALSA audio output support" OFF) # Linux - Alsa
 option(WITH_PULSEAUDIO "Enable PulseAudio audio output support" OFF) # Linux - PulseAudio
 option(WITH_COREAUDIO "Enable CoreAudio audio output support (macOS)" ON) # macOS, iOS - CoreAudio
-option(WITH_OSS "Enable OSS audio output support" ON) # Windows - Open Sound System
+option(WITH_OSS "Enable OSS audio output support" OFF) # Windows - Open Sound System
 
 # Collect all source files in the src directory
 file(GLOB_RECURSE SOURCES "${SRC_DIR}/*.c")
@@ -48,13 +48,13 @@ endif()
 add_library(${PROJECT_NAME} SHARED ${SOURCES})
 
 # Oss Integration
-if(WITH_OSS AND WIN32)
-    # See https://github.com/microsoft/DirectXTK/wiki/Audio#using-the-vcpkg-c-library-manager
-    target_compile_definitions(${PROJECT_NAME} PRIVATE USING_XAUDIO2_REDIST)
-    target_include_directories(${PROJECT_NAME} PRIVATE ${_VCPKG_INSTALLED_DIR}/${VCPKG_TARGET_TRIPLET}/include/xaudio2redist)
-    target_link_directories(${PROJECT_NAME} PRIVATE ${_VCPKG_INSTALLED_DIR}/${VCPKG_TARGET_TRIPLET}/lib)
-    target_link_libraries(${PROJECT_NAME} PRIVATE xaudio2_9redist.lib)
-endif()
+# if(WITH_OSS AND WIN32)
+#     # See https://github.com/microsoft/DirectXTK/wiki/Audio#using-the-vcpkg-c-library-manager
+#     target_compile_definitions(${PROJECT_NAME} PRIVATE USING_XAUDIO2_REDIST)
+#     target_include_directories(${PROJECT_NAME} PRIVATE ${_VCPKG_INSTALLED_DIR}/${VCPKG_TARGET_TRIPLET}/include/xaudio2redist)
+#     target_link_directories(${PROJECT_NAME} PRIVATE ${_VCPKG_INSTALLED_DIR}/${VCPKG_TARGET_TRIPLET}/lib)
+#     target_link_libraries(${PROJECT_NAME} PRIVATE xaudio2_9redist.lib)
+# endif()
 
 # ALSA Integration
 if(WITH_ALSA)
