@@ -18,24 +18,29 @@ option(WITH_OSS "Enable OSS audio output support" ON) # Windows - Open Sound Sys
 # Collect all source files in the src directory
 file(GLOB_RECURSE SOURCES "${SRC_DIR}/*.c")
 
-# Exclude platform-specific files based on the OS
-
+# Exclude Windows
 if(NOT WIN32)
     list(FILTER SOURCES EXCLUDE REGEX "windows.c")
 endif()
 
+# Exclude ALSA (Linux)
 if(NOT WITH_ALSA OR NOT UNIX)
-    # Exclude ALSA (Linux)
     list(FILTER SOURCES EXCLUDE REGEX "alsa.c")
-elseif(NOT WITH_PULSEAUDIO OR NOT UNIX)
-    # Exclude PulseAudio (Linux)
+endif()
+
+# Exclude PulseAudio (Linux)
+if(NOT WITH_PULSEAUDIO OR NOT UNIX)
     list(FILTER SOURCES EXCLUDE REGEX "pulseaudio.c")
-elseif(NOT WITH_COREAUDIO OR NOT APPLE)
-    # Exclude CoreAudio (macOS)
+endif()
+
+# Exclude CoreAudio (macOS)
+if(NOT WITH_COREAUDIO OR NOT APPLE)
     list(FILTER SOURCES EXCLUDE REGEX "coreaudio.c")
     list(FILTER SOURCES EXCLUDE REGEX "TPCircularBuffer")
-elseif(NOT WITH_OSS OR NOT UNIX)
-    # Exclude OSS (Windows)
+endif()
+
+# Exclude OSS (Windows)
+if(NOT WITH_OSS OR NOT UNIX)
     list(FILTER SOURCES EXCLUDE REGEX "oss.c")
 endif()
 
