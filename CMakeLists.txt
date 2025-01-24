@@ -18,6 +18,8 @@ option(WITH_OSS "Enable OSS audio output support" ON) # Windows - Open Sound Sys
 # Collect all source files in the src directory
 file(GLOB_RECURSE SOURCES "${SRC_DIR}/*.c")
 
+# Add sources and create a static library
+add_library(${PROJECT_NAME} SHARED ${SOURCES})
 
 # Exclude platform-specific files based on the OS
 
@@ -78,9 +80,6 @@ endif()
 if(WITH_OSS)
     message(STATUS "OSS support is not yet implemented.")
 endif()
-
-# Add sources and create a static library
-add_library(${PROJECT_NAME} SHARED ${SOURCES})
 
 # Add the configuration header to the target
 target_include_directories(${PROJECT_NAME} PRIVATE "${CMAKE_CURRENT_BINARY_DIR}")
