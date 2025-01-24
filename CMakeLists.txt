@@ -18,9 +18,6 @@ option(WITH_OSS "Enable OSS audio output support" ON) # Windows - Open Sound Sys
 # Collect all source files in the src directory
 file(GLOB_RECURSE SOURCES "${SRC_DIR}/*.c")
 
-# Add sources and create a static library
-add_library(${PROJECT_NAME} SHARED ${SOURCES})
-
 # Exclude platform-specific files based on the OS
 
 if(NOT WIN32)
@@ -28,25 +25,22 @@ if(NOT WIN32)
 endif()
 
 if(NOT WITH_ALSA OR NOT UNIX)
+    # Exclude ALSA (Linux)
     list(FILTER SOURCES EXCLUDE REGEX "alsa.c")
-endif()
-
-if(NOT WITH_COREAUDIO OR NOT APPLE)
+elseif(NOT WITH_PULSEAUDIO OR NOT UNIX)
+    # Exclude PulseAudio (Linux)
+    list(FILTER SOURCES EXCLUDE REGEX "pulseaudio.c")
+elseif(NOT WITH_COREAUDIO OR NOT APPLE)
+    # Exclude CoreAudio (macOS)
     list(FILTER SOURCES EXCLUDE REGEX "coreaudio.c")
     list(FILTER SOURCES EXCLUDE REGEX "TPCircularBuffer")
-endif()
-
-if(NOT WITH_OSS OR NOT UNIX)
+elseif(NOT WITH_OSS OR NOT UNIX)
+    # Exclude OSS (Windows)
     list(FILTER SOURCES EXCLUDE REGEX "oss.c")
-endif()
-
-if(NOT WITH_PULSEAUDIO OR NOT UNIX)
-    list(FILTER SOURCES EXCLUDE REGEX "pulseaudio.c")
 endif()
 
 # Oss Integration
 if(WITH_OSS AND WIN32)
-    list(FILTER SOURCES EXCLUDE REGEX "oss.c")
     # See https://github.com/microsoft/DirectXTK/wiki/Audio#using-the-vcpkg-c-library-manager
     target_compile_definitions(${PROJECT_NAME} PRIVATE USING_XAUDIO2_REDIST)
     target_include_directories(${PROJECT_NAME} PRIVATE ${_VCPKG_INSTALLED_DIR}/${VCPKG_TARGET_TRIPLET}/include/xaudio2redist)
@@ -73,13 +67,8 @@ if(WITH_PULSEAUDIO)
     message(STATUS "PulseAudio support is not yet implemented.")
 endif()
 
-if(WITH_COREAUDIO)
-    message(STATUS "CoreAudio support is not yet implemented.")
-endif()
-
-if(WITH_OSS)
-    message(STATUS "OSS support is not yet implemented.")
-endif()
+# Add sources and create a static library
+add_library(${PROJECT_NAME} SHARED ${SOURCES})
 
 # Add the configuration header to the target
 target_include_directories(${PROJECT_NAME} PRIVATE "${CMAKE_CURRENT_BINARY_DIR}")
