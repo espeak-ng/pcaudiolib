@@ -44,6 +44,9 @@ if(NOT WITH_OSS OR NOT UNIX)
     list(FILTER SOURCES EXCLUDE REGEX "oss.c")
 endif()
 
+# Add sources and create a static library
+add_library(${PROJECT_NAME} SHARED ${SOURCES})
+
 # Oss Integration
 if(WITH_OSS AND WIN32)
     # See https://github.com/microsoft/DirectXTK/wiki/Audio#using-the-vcpkg-c-library-manager
@@ -71,9 +74,6 @@ endif()
 if(WITH_PULSEAUDIO)
     message(STATUS "PulseAudio support is not yet implemented.")
 endif()
-
-# Add sources and create a static library
-add_library(${PROJECT_NAME} SHARED ${SOURCES})
 
 # Add the configuration header to the target
 target_include_directories(${PROJECT_NAME} PRIVATE "${CMAKE_CURRENT_BINARY_DIR}")
