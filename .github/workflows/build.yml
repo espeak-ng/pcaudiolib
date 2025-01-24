@@ -33,14 +33,7 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v4
 
-      # - name: Install Linux arm64 toolchain
-      #  if: matrix.name == 'linux-arm64'
-      #  run: |
-      #    sudo apt-get install g++-aarch64-linux-gnu
-      #    echo "CARGO_TARGET_AARCH64_UNKNOWN_LINUX_GNU_LINKER=aarch64-linux-gnu-g++" >> $GITHUB_ENV
-      #    echo "CC=aarch64-linux-gnu-gcc" >> $GITHUB_ENV
-      #    echo "CXX=aarch64-linux-gnu-g++" >> $GITHUB_ENV
-
+      # See https://github.com/microsoft/DirectXTK/wiki/Audio#using-the-vcpkg-c-library-manager
       - name: Add directxtk for xaudio2
         if: runner.os == 'Windows'
         run: vcpkg install directxtk[xaudio2redist]:x64-windows
