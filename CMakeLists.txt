@@ -13,10 +13,10 @@ include_directories("${CMAKE_CURRENT_SOURCE_DIR}/src/include")
 option(WITH_ALSA "Enable ALSA audio output support" OFF) # Linux - Alsa
 option(WITH_PULSEAUDIO "Enable PulseAudio audio output support" OFF) # Linux - PulseAudio
 option(WITH_COREAUDIO "Enable CoreAudio audio output support (macOS)" ON) # macOS, iOS - CoreAudio
-option(WITH_OSS "Enable OSS audio output support" OFF) # Windows - Open Sound System
+option(WITH_OSS "Enable OSS audio output support" ON) # Windows - Open Sound System
 
 # Collect all source files in the src directory
-file(GLOB_RECURSE SOURCES "${SRC_DIR}/*.c")
+file(GLOB_RECURSE SOURCES "${SRC_DIR}/*.c" "${SRC_DIR}/*.cpp")
 
 # Exclude Windows
 if(NOT WIN32)
@@ -51,6 +51,7 @@ add_library(${PROJECT_NAME} SHARED ${SOURCES})
 if(WITH_OSS AND WIN32)
     # See https://github.com/microsoft/DirectXTK/wiki/Audio#using-the-vcpkg-c-library-manager    
     target_compile_definitions(${PROJECT_NAME} PRIVATE USING_XAUDIO2_REDIST)
+    # Find and link DirectXTK
     find_package(directxtk CONFIG REQUIRED)
     target_link_libraries(${PROJECT_NAME} PRIVATE Microsoft::DirectXTK)
 endif()
