@@ -10,8 +10,8 @@ configure_file(config.h.in config.h)
 # Include the source directory
 include_directories("${CMAKE_CURRENT_SOURCE_DIR}/src/include")
 
-option(WITH_ALSA "Enable ALSA audio output support" OFF) # Linux - Alsa
-option(WITH_PULSEAUDIO "Enable PulseAudio audio output support" OFF) # Linux - PulseAudio
+option(WITH_ALSA "Enable ALSA audio output support" ON) # Linux - Alsa
+option(WITH_PULSEAUDIO "Enable PulseAudio audio output support" ON) # Linux - PulseAudio
 option(WITH_COREAUDIO "Enable CoreAudio audio output support (macOS)" ON) # macOS, iOS - CoreAudio
 option(WITH_OSS "Enable OSS audio output support" ON) # Windows - Open Sound System
 option(BUILD_SHARED_LIBS "Build shared libraries instead of static ones" ON)
@@ -26,12 +26,12 @@ if(NOT WIN32)
 endif()
 
 # Exclude ALSA (Linux)
-if(NOT WITH_ALSA OR NOT UNIX)
+if(NOT WITH_ALSA OR NOT LINUX)
     list(FILTER SOURCES EXCLUDE REGEX "alsa.c")
 endif()
 
 # Exclude PulseAudio (Linux)
-if(NOT WITH_PULSEAUDIO OR NOT UNIX)
+if(NOT WITH_PULSEAUDIO OR NOT LINUX)
     list(FILTER SOURCES EXCLUDE REGEX "pulseaudio.c")
 endif()
 
@@ -63,7 +63,7 @@ if(WITH_OSS AND WIN32)
 endif()
 
 # ALSA Integration
-if(WITH_ALSA)
+if(WITH_ALSA AND LINUX)
     find_package(ALSA REQUIRED)
     if(ALSA_FOUND)
         target_include_directories(${PROJECT_NAME} PRIVATE ${ALSA_INCLUDE_DIRS})
@@ -76,9 +76,11 @@ if(WITH_ALSA)
     endif()
 endif()
 
-# Placeholder for other backends (future work)
-if(WITH_PULSEAUDIO)
-    message(STATUS "PulseAudio support is not yet implemented.")
+if(WITH_PULSEAUDIO AND LINUX)
+    find_package(PulseAudio REQUIRED)
+    target_link_libraries(${PROJECT_NAME} PRIVATE pulse)
+    target_link_libraries(${PROJECT_NAME} PRIVATE pulse-simple)
+    add_definitions(-DHAVE_PULSE_SIMPLE_H)
 endif()
 
 if(WITH_COREAUDIO AND APPLE)
