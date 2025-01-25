@@ -14,6 +14,7 @@ option(WITH_ALSA "Enable ALSA audio output support" OFF) # Linux - Alsa
 option(WITH_PULSEAUDIO "Enable PulseAudio audio output support" OFF) # Linux - PulseAudio
 option(WITH_COREAUDIO "Enable CoreAudio audio output support (macOS)" ON) # macOS, iOS - CoreAudio
 option(WITH_OSS "Enable OSS audio output support" ON) # Windows - Open Sound System
+option(BUILD_SHARED_LIBS "Build shared libraries instead of static ones" ON)
 
 # Collect all source files in the src directory
 file(GLOB_RECURSE SOURCES "${SRC_DIR}/*.c" "${SRC_DIR}/*.cpp")
@@ -45,8 +46,12 @@ if(NOT WITH_OSS OR NOT UNIX)
     list(FILTER SOURCES EXCLUDE REGEX "oss.c")
 endif()
 
-# Add sources and create a static library
-add_library(${PROJECT_NAME} SHARED ${SOURCES})
+if(BUILD_SHARED_LIBS)
+    add_library(${PROJECT_NAME} SHARED ${SOURCES})
+else()
+    add_library(${PROJECT_NAME} STATIC ${SOURCES})
+endif()
+
 
 # Oss Integration
 if(WITH_OSS AND WIN32)
