@@ -31,6 +31,10 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v4
 
+      - name: Add Linux packages
+        if: runner.os == 'Linux'
+        run: sudo apt-get install libpulse-dev libasound2-dev -y
+
       # See https://github.com/microsoft/DirectXTK/wiki/Audio#using-the-vcpkg-c-library-manager
       - name: Add directxtk for xaudio2 windows x86_64
         if: matrix.name == 'windows-x86-64'
