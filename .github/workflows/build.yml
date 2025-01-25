@@ -23,10 +23,10 @@ jobs:
             name: "linux-arm64"
           - platform: "windows-2022"  # Windows x86_64
             name: "windows-x86-64"
-            extra-cmake-args: '-DCMAKE_TOOLCHAIN_FILE="${{ github.workspace }}/vcpkg/scripts/buildsystems/vcpkg.cmake" -DVCPKG_MANIFEST_DIR="${{ github.workspace }}/build"'
+            extra-cmake-args: '-DCMAKE_TOOLCHAIN_FILE="C:/vcpkg/scripts/buildsystems/vcpkg.cmake"'
           - platform: "windows-2022"  # Windows arm64 (built on x86_64)
             name: "windows-arm64"
-            extra-cmake-args: '-A ARM64 -DCMAKE_TOOLCHAIN_FILE="${{ github.workspace }}/vcpkg/scripts/buildsystems/vcpkg.cmake" -DVCPKG_MANIFEST_DIR="${{ github.workspace }}/build"'
+            extra-cmake-args: '-A ARM64 -DCMAKE_TOOLCHAIN_FILE="C:/vcpkg/scripts/buildsystems/vcpkg.cmake"'
 
     runs-on: ${{ matrix.platform }}
 
