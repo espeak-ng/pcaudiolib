@@ -49,11 +49,10 @@ add_library(${PROJECT_NAME} SHARED ${SOURCES})
 
 # Oss Integration
 if(WITH_OSS AND WIN32)
-    # See https://github.com/microsoft/DirectXTK/wiki/Audio#using-the-vcpkg-c-library-manager
+    # See https://github.com/microsoft/DirectXTK/wiki/Audio#using-the-vcpkg-c-library-manager    
     target_compile_definitions(${PROJECT_NAME} PRIVATE USING_XAUDIO2_REDIST)
-    target_include_directories(${PROJECT_NAME} PRIVATE ${_VCPKG_INSTALLED_DIR}/${VCPKG_TARGET_TRIPLET}/include/xaudio2redist)
-    target_link_directories(${PROJECT_NAME} PRIVATE ${_VCPKG_INSTALLED_DIR}/${VCPKG_TARGET_TRIPLET}/lib)
-    target_link_libraries(${PROJECT_NAME} PRIVATE xaudio2_9redist.lib)
+    find_package(directxtk CONFIG REQUIRED)
+    target_link_libraries(${PROJECT_NAME} PRIVATE Microsoft::DirectXTK)
 endif()
 
 # ALSA Integration
