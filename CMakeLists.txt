@@ -21,6 +21,7 @@ file(GLOB_RECURSE SOURCES "${SRC_DIR}/*.c" "${SRC_DIR}/*.cpp")
 # Exclude Windows
 if(NOT WIN32)
     list(FILTER SOURCES EXCLUDE REGEX "windows.c")
+    list(FILTER SOURCES EXCLUDE REGEX "xaudio2.cpp")
 endif()
 
 # Exclude ALSA (Linux)
