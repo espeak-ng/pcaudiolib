@@ -81,6 +81,17 @@ if(WITH_PULSEAUDIO)
     message(STATUS "PulseAudio support is not yet implemented.")
 endif()
 
+if(WITH_COREAUDIO AND APPLE)
+# COREAUDIO_CFLAGS="-dynamiclib -fvisibility=default"
+# COREAUDIO_LIBS="-framework CoreAudio -framework AudioToolbox -framework AudioUnit"
+# have_coreaudio=yes
+# AC_DEFINE(HAVE_COREAUDIO_H, [], [Do we have coreaudio?])
+    target_compile_options(${PROJECT_NAME} PRIVATE "-dynamiclib" "-fvisibility=default")
+    target_link_libraries(${PROJECT_NAME} PRIVATE "-framework CoreAudio" "-framework AudioToolbox" "-framework AudioUnit")
+    add_definitions(-DHAVE_COREAUDIO_H)
+    message(STATUS "CoreAudio support enabled and libraries linked.")
+endif()
+
 # Add the configuration header to the target
 target_include_directories(${PROJECT_NAME} PRIVATE "${CMAKE_CURRENT_BINARY_DIR}")
 
