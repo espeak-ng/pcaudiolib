@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.12)
-project(pcaudiolib VERSION 1.3)
+project(pcaudio VERSION 1.3)
 
 # Set the source directory
 set(SRC_DIR "src")
