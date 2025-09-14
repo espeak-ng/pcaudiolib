@@ -5,6 +5,7 @@
   - [Mac OS](#mac-os)
 - [Building](#building)
 - [Bugs](#bugs)
+- [Example](#example)
 - [License Information](#license-information)
 
 ----------
@@ -82,6 +83,62 @@ and install it using:
 
 Report bugs to the [pcaudiolib issues](https://github.com/espeak-ng/pcaudiolib/issues)
 page on GitHub.
+
+## Example
+```C
+#include <stdio.h>
+#include <stdint.h>
+#include <math.h>
+#include <pcaudiolib/audio.h>
+
+#define AUDIO_RATE 22050
+#define PI 3.14159265358979323846
+
+void main() {
+    //pcaudiolib uses return values to report errors
+    int error = 0; // 0 means no error
+    //create the audio device
+    struct audio_object* my_audio
+        = create_audio_device_object(NULL, "example program", "plays a sound");
+    error = audio_object_open(my_audio, AUDIO_OBJECT_FORMAT_S16LE, AUDIO_RATE, 1);
+    if (error != 0) {
+        printf("failed to open device because %s",\
+            audio_object_strerror(my_audio, error));
+    }
+
+    //synthasize a sound
+    uint16_t sample_sound[AUDIO_RATE];
+    for (size_t i = 0; i < AUDIO_RATE; i++) {
+        //time in seconds
+        double time = ((double) i) / (double) AUDIO_RATE;
+        //sin(t) is 1 hz sine wave
+        double t = time * (2*PI);
+        //we play a 440hz A and the octave above
+        double amplitude = sin(t * 440) + sin(t * 880);
+        sample_sound[i] = (int16_t) (((double) INT16_MAX) / 2.0 * amplitude);
+    }
+
+    error = audio_object_write(my_audio, sample_sound, sizeof(sample_sound));
+    if (error != 0) {
+        printf("failed to write to device because %s",
+            audio_object_strerror(my_audio, error));
+    }
+
+    //wait until the sound is done playing
+    error = audio_object_drain(my_audio);
+    if (error != 0) {
+        printf("failed to drain to device because %s",
+             audio_object_strerror(my_audio, error));
+    }
+    
+    //now we clean up
+    
+    audio_object_close(my_audio); 
+    // my_audio could now be openned to a different bitrate and format if we wanted 
+   
+    audio_object_destroy(my_audio); //frees my_audio 
+}
+```
 
 ## License Information
 
