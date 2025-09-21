@@ -78,6 +78,14 @@ and install it using:
 
 	sudo make install
 
+### Windows MinGW64
+
+You can build on Windows MinGW64 like this:
+
+    ./autogen.sh
+    ./configure --prefix=/mingw64
+    make LIBTOOLFLAGS=-v
+
 ## Bugs
 
 Report bugs to the [pcaudiolib issues](https://github.com/espeak-ng/pcaudiolib/issues)
