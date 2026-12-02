@@ -3,6 +3,7 @@
 - [Build Dependencies](#build-dependencies)
   - [Debian](#debian)
   - [Mac OS](#mac-os)
+  - [SLES/openSUSE](#slesopensuse)
 - [Building](#building)
 - [Bugs](#bugs)
 - [License Information](#license-information)
@@ -59,6 +60,22 @@ Optional Libraries:
 To enable CoreAudio output support you need to have the coreaudio framework on
 your system. Installing XCode along with the Mac OS SDK is the recommended way
 of getting it. For Xcode on OS X 10.9 and earlier C11 compiler or newer is needed.
+
+### SLES/openSUSE
+
+Core dependencies:
+
+| Dependency | Install                                                         |
+|------------|-----------------------------------------------------------------|
+| autotools  | `sudo zypper install make autoconf automake libtool pkg-config` |
+| c compiler | `sudo zypper install gcc`                                       |
+
+Optional Libraries:
+
+| Dependency | Install                              |
+|------------|--------------------------------------|
+| alsa       | `sudo zypper install alsa-devel`     |
+| pulseaudio | `sudo zypper install libpulse-devel` |
 
 ### Windows
 
